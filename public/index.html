@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tic Tac Toe</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Segoe UI,Arial,sans-serif;
+background:radial-gradient(circle at right bottom,#2a1330,#0b0f17 60%);
+color:white;
+}
+
+.page{display:none;min-height:100vh;justify-content:center;align-items:center}
+.page.active{display:flex}
+
+.glass{
+background:rgba(15,20,35,0.85);
+border-radius:18px;
+box-shadow:0 0 20px rgba(47,252,255,0.12),0 0 35px rgba(255,79,216,0.12);
+}
+
+.mode-container{text-align:center}
+
+.title{font-size:38px;margin-bottom:6px}
+.title span{color:#2ffcff;text-shadow:0 0 12px #2ffcff}
+.subtitle{font-size:13px;color:#bfc7d5;margin-bottom:36px}
+
+.mode-cards{display:flex;flex-direction:column;gap:18px;align-items:center}
+
+.mode-card{
+width:360px;padding:22px;border-radius:16px;
+display:flex;gap:18px;align-items:center;
+cursor:pointer;
+background:rgba(15,20,35,0.85);
+transition:.25s;
+box-shadow:0 0 10px rgba(47,252,255,.15),0 0 20px rgba(255,79,216,.1);
+}
+
+.mode-card:hover{
+transform:translateY(-6px) scale(1.02);
+box-shadow:0 0 22px rgba(47,252,255,.55),0 0 40px rgba(255,79,216,.45);
+}
+
+.icon{
+width:44px;height:44px;border-radius:10px;
+display:flex;align-items:center;justify-content:center;font-size:22px
+}
+.icon.friend{background:rgba(47,252,255,.15);color:#2ffcff}
+.icon.ai{background:rgba(255,79,216,.15);color:#ff4fd8}
+
+.card-text h3{margin:0;font-size:17px}
+.card-text p{margin:6px 0 0;font-size:13px;color:#9aa3b2}
+
+/* ---------- GAME ---------- */
+
+.game-box{
+width:340px;
+padding:26px;
+text-align:center;
+position:relative;
+}
+
+.game-sub{font-size:13px;color:#bfc7d5;margin-bottom:10px}
+
+.board-wrap{position:relative;width:240px;margin:18px auto}
+
+.board{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.cell{
+height:70px;
+border-radius:12px;
+border:1px solid rgba(255,255,255,.25);
+display:flex;align-items:center;justify-content:center;
+font-size:32px;cursor:pointer;
+background:rgba(0,0,0,.15);
+}
+
+.cell.x{color:#2ffcff;text-shadow:0 0 10px #2ffcff}
+.cell.o{color:#ff4fd8;text-shadow:0 0 10px #ff4fd8}
+
+.cell.win{
+background:rgba(47,252,255,.12);
+box-shadow:0 0 18px rgba(47,252,255,.9);
+}
+
+#winLine{position:absolute;inset:0;pointer-events:none}
+#winLine line{
+stroke:#2ffcff;stroke-width:6;stroke-linecap:round;
+filter:drop-shadow(0 0 8px #2ffcff);
+}
+
+.status{margin-top:10px;font-size:15px;color:#2ffcff}
+
+.btn{
+margin-top:12px;
+padding:10px 22px;border:none;border-radius:10px;
+background:#2ffcff;color:#0b0f17;font-weight:600;
+cursor:pointer;box-shadow:0 0 14px #2ffcff;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(10,12,25,0.9);
+border-radius:18px;
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.overlay.show{display:flex}
+
+.overlay-box h1{
+font-size:36px;
+margin-bottom:10px;
+color:#2ffcff;
+text-shadow:0 0 15px #2ffcff;
+}
+
+.overlay-result{
+font-size:18px;
+margin-bottom:16px;
+}
+</style>
+</head>
+<body>
+
+<!-- MODE -->
+<div id="modePage" class="page active">
+<div class="mode-container">
+
+<h1 class="title">Choose Your <span>Battle</span></h1>
+<div class="subtitle">Ready to play?</div>
+
+<div class="mode-cards">
+
+<div class="mode-card" onclick="openFriend()">
+<div class="icon friend">👫</div>
+<div class="card-text">
+<h3>Play with Friend</h3>
+<p>Local two player game</p>
+</div>
+</div>
+
+<div class="mode-card" onclick="openAI()">
+<div class="icon ai">🤖</div>
+<div class="card-text">
+<h3>Play with AI</h3>
+<p>Medium / Hard</p>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- FRIEND PAGE -->
+<div id="friendPage" class="page">
+<div class="game-box glass">
+<h2>Play with Friend</h2>
+<p class="game-sub">Player 1 = X , Player 2 = O</p>
+
+<div class="board-wrap">
+
+<div class="board">
+<div class="cell" onclick="makeMove(0)"></div>
+<div class="cell" onclick="makeMove(1)"></div>
+<div class="cell" onclick="makeMove(2)"></div>
+<div class="cell" onclick="makeMove(3)"></div>
+<div class="cell" onclick="makeMove(4)"></div>
+<div class="cell" onclick="makeMove(5)"></div>
+<div class="cell" onclick="makeMove(6)"></div>
+<div class="cell" onclick="makeMove(7)"></div>
+<div class="cell" onclick="makeMove(8)"></div>
+</div>
+
+<svg id="winLine" viewBox="0 0 240 240">
+<line id="line" x1="0" y1="0" x2="0" y2="0"/>
+</svg>
+
+</div>
+
+<div class="status" id="status">Player 1 turn</div>
+
+<button class="btn" onclick="resetGame()">Reset</button><br>
+<button class="btn" onclick="goBack()">Back</button>
+
+<div id="overlay" class="overlay">
+<div class="overlay-box">
+<h1>GAME OVER</h1>
+<div id="finalResult" class="overlay-result"></div>
+<button class="btn" onclick="resetGame()">Reset</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- AI PAGE -->
+<div id="aiPage" class="page">
+
+<div class="game-box glass">
+
+<h2>Play with AI</h2>
+
+<div id="aiSelect">
+    <button class="btn" onclick="startAI('easy')">Easy</button>
+    <button class="btn" onclick="startAI('medium')">Medium</button>
+    <button class="btn" onclick="startAI('hard')">Hard</button>
+</div>
+
+<p class="game-sub" id="aiStatus">Choose difficulty</p>
+
+<div class="board-wrap">
+<div class="board">
+<div class="cell ai-cell" onclick="aiMove(0)"></div>
+<div class="cell ai-cell" onclick="aiMove(1)"></div>
+<div class="cell ai-cell" onclick="aiMove(2)"></div>
+<div class="cell ai-cell" onclick="aiMove(3)"></div>
+<div class="cell ai-cell" onclick="aiMove(4)"></div>
+<div class="cell ai-cell" onclick="aiMove(5)"></div>
+<div class="cell ai-cell" onclick="aiMove(6)"></div>
+<div class="cell ai-cell" onclick="aiMove(7)"></div>
+<div class="cell ai-cell" onclick="aiMove(8)"></div>
+</div>
+</div>
+
+<button class="btn" onclick="goBack()">Back</button>
+
+<div id="aiOverlay" class="overlay">
+<div class="overlay-box">
+<h1>GAME OVER</h1>
+<div id="aiFinal" class="overlay-result"></div>
+<button class="btn" onclick="startAI(currentLevel)">Reset</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function openFriend(){
+resetGame();
+show("friendPage");
+}
+
+function openAI(){
+show("aiPage");
+document.getElementById("aiSelect").style.display="block";
+document.getElementById("aiStatus").innerText="Choose difficulty";
+}
+
+function goBack(){ show("modePage"); }
+
+/* -------- FRIEND GAME -------- */
+
+let board=["","","","","","","","",""];
+let current="X";
+let gameOver=false;
+
+const wins=[
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
+
+const linePos=[
+[20,40,220,40],[20,120,220,120],[20,200,220,200],
+[40,20,40,220],[120,20,120,220],[200,20,200,220],
+[25,25,215,215],[215,25,25,215]
+];
+
+function makeMove(i){
+
+if(gameOver || board[i]!="") return;
+
+board[i]=current;
+
+const cells=document.getElementsByClassName("cell");
+cells[i].innerText=current;
+cells[i].classList.add(current==="X"?"x":"o");
+
+const w=checkWin();
+
+if(w!=-1){
+gameOver=true;
+wins[w].forEach(k=>cells[k].classList.add("win"));
+drawLine(w);
+showGameOver((current==="X"?"Player 1":"Player 2")+" wins");
+return;
+}
+
+if(board.every(v=>v!="")){
+gameOver=true;
+showGameOver("It's a Tie!");
+return;
+}
+
+current=current==="X"?"O":"X";
+document.getElementById("status").innerText=current==="X"?"Player 1 turn":"Player 2 turn";
+}
+
+function checkWin(){
+for(let i=0;i<wins.length;i++){
+const p=wins[i];
+if(board[p[0]]===current && board[p[1]]===current && board[p[2]]===current)
+return i;
+}
+return -1;
+}
+
+function drawLine(i){
+const l=document.getElementById("line");
+const p=linePos[i];
+l.setAttribute("x1",p[0]);
+l.setAttribute("y1",p[1]);
+l.setAttribute("x2",p[2]);
+l.setAttribute("y2",p[3]);
+}
+
+function showGameOver(t){
+document.getElementById("finalResult").innerText=t;
+document.getElementById("overlay").classList.add("show");
+}
+
+function resetGame(){
+
+board=["","","","","","","","",""];
+current="X";
+gameOver=false;
+
+const cells=document.getElementsByClassName("cell");
+for(let c of cells){
+c.innerText="";
+c.classList.remove("x","o","win");
+}
+
+const l=document.getElementById("line");
+l.setAttribute("x1",0);l.setAttribute("y1",0);
+l.setAttribute("x2",0);l.setAttribute("y2",0);
+
+document.getElementById("overlay").classList.remove("show");
+document.getElementById("status").innerText="Player 1 turn";
+}
+
+</script>
+
+<script src="ai.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tic Tac Toe</title>
+
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+margin:0;
+font-family:Segoe UI,Arial;
+background:radial-gradient(circle at right bottom,#2a1330,#0b0f17 60%);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{text-align:center}
+
+.logo{
+font-size:52px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.logo .tic{color:#2ffcff;text-shadow:0 0 20px #2ffcff}
+.logo .toe{color:#ff4fd8;text-shadow:0 0 20px #ff4fd8}
+
+.sub{
+margin-top:8px;
+font-size:13px;
+color:#bfc7d5;
+}
+
+.grid{
+margin:30px auto;
+display:grid;
+grid-template-columns:repeat(3,18px);
+gap:8px;
+width:80px;
+}
+
+.grid div{
+width:18px;height:18px;
+border-radius:5px;
+border:1px solid #2ffcff55;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#2ffcff;
+box-shadow:0 0 10px #2ffcff55;
+}
+
+.btn{
+margin-top:10px;
+padding:12px 28px;
+border:none;
+border-radius:10px;
+background:#2ffcff;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 0 20px #2ffcff;
+}
+
+.note{
+margin-top:16px;
+font-size:12px;
+color:#9aa3b2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<span class="tic">TIC</span> TAC <span class="toe">TOE</span>
+</div>
+
+<div class="sub">
+Challenge your friends or test your skills against AI<br>
+in the ultimate neon showdown
+</div>
+
+<div class="grid">
+<div></div><div></div><div></div>
+<div></div><div>X</div><div></div>
+<div></div><div></div><div></div>
+</div>
+
+<button class="btn" onclick="go()">Start Playing ✨</button>
+
+<div class="note">Sign in to save your progress and compete</div>
+
+</div>
+
+<script>
+function go(){
+location.href="login.html";
+}
+</script>
+
+</body>
+</html>

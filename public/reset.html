@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Reset Password</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI,Arial;
+background:radial-gradient(circle at right bottom,#2a1330,#0b0f17 60%);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+width:320px;
+padding:26px;
+border-radius:18px;
+background:rgba(15,20,35,.85);
+box-shadow:
+0 0 25px rgba(47,252,255,.15),
+0 0 35px rgba(255,79,216,.15);
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ffffff22;
+background:rgba(0,0,0,.25);
+color:white;
+outline:none;
+margin-top:12px;
+}
+
+button{
+width:100%;
+margin-top:18px;
+padding:11px;
+border:none;
+border-radius:10px;
+background:#2ffcff;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 0 18px #2ffcff;
+}
+
+.msg{
+margin-top:12px;
+font-size:13px;
+color:#ff8f8f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Reset Password</h2>
+
+<input id="pass" type="password" placeholder="New password">
+
+<button onclick="resetPass()">Reset password</button>
+
+<div class="msg" id="msg"></div>
+
+</div>
+
+<script>
+
+const token = new URLSearchParams(location.search).get("token");
+
+async function resetPass(){
+
+const res = await fetch("/reset",{
+method:"POST",
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+token:token,
+password:pass.value
+})
+});
+
+const data = await res.json();
+
+if(data.success){
+msg.style.color="#9cffb2";
+msg.innerText="Password changed. You can login now.";
+}else{
+msg.style.color="#ff8f8f";
+msg.innerText=data.msg;
+}
+}
+</script>
+
+</body>
+</html>
